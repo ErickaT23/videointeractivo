@@ -27,10 +27,10 @@
     .btn {
       position: absolute;
       padding: 14px 22px;
-      background: rgba(255, 255, 255, 0.85);
+      background: transparent;
       border-radius: 12px;
       text-decoration: none;
-      color: black;
+      color: transparent;
       font-weight: bold;
       opacity: 0;
       transition: opacity 0.5s ease;
@@ -44,15 +44,21 @@
     .ubicacion {
       bottom: 48%;
       left: 9%;
+      width: 180px;
+    height: 50px;
     }
     .reception {
       bottom: 48%;
       right: 9%;
+      width: 180px;
+    height: 50px;
     }
 
     .confirmar {
       bottom: 41%;
-      right: 39%;
+      right: 39%;    
+      width: 180px;
+    height: 50px;
     }
 
   </style>
@@ -63,24 +69,21 @@
 <div class="container">
 
   <!-- VIDEO -->
-  <video id="miVideo" autoplay muted playsinline>
-    <source src="Modelo XV - VIDEO INTERACTIVO.mp4" type="video/mp4">
+  <video id="miVideo" autoplay playsinline preload="auto" poster="/preview.png">
+    <source src="https://res.cloudinary.com/dne7lyczd/video/upload/q_auto/f_auto/v1776382915/Modelo_XV_-_VIDEO_INTERACTIVO_1_f13nbr.mp4" type="video/mp4">
   </video>
 
   <!-- BOTONES -->
-  <a href="https://maps.google.com" target="_blank" 
+  <a href="https://maps.app.goo.gl/TUwdZCHKi4K3RHMQ8" target="_blank" 
      class="btn ubicacion" id="btnUbicacion">
-    📍 Ver ubicación
   </a>
 
-    <a href="https://maps.google.com" target="_blank" 
+    <a href="https://maps.app.goo.gl/tUR3XqKroYec13DR8" target="_blank" 
     class="btn reception" id="btnReception">
-    📍 Ver ubicación
     </a>
 
-  <a href="https://wa.me/502XXXXXXXX" target="_blank" 
+  <a href="https://wa.link/qydax8" target="_blank" 
      class="btn confirmar" id="btnConfirmar">
-    💌 Confirmar asistencia
   </a>
 
 </div>
