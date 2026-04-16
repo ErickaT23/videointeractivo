@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Invitación Video Interactiva</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: black;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .btn {
+      position: absolute;
+      padding: 14px 22px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .show {
+      opacity: 1;
+    }
+
+    /* Posiciones */
+    .ubicacion {
+      bottom: 48%;
+      left: 9%;
+    }
+    .reception {
+      bottom: 48%;
+      right: 9%;
+    }
+
+    .confirmar {
+      bottom: 41%;
+      right: 39%;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- VIDEO -->
+  <video id="miVideo" autoplay muted playsinline>
+    <source src="Modelo XV - VIDEO INTERACTIVO.mp4" type="video/mp4">
+  </video>
+
+  <!-- BOTONES -->
+  <a href="https://maps.google.com" target="_blank" 
+     class="btn ubicacion" id="btnUbicacion">
+    📍 Ver ubicación
+  </a>
+
+    <a href="https://maps.google.com" target="_blank" 
+    class="btn reception" id="btnReception">
+    📍 Ver ubicación
+    </a>
+
+  <a href="https://wa.me/502XXXXXXXX" target="_blank" 
+     class="btn confirmar" id="btnConfirmar">
+    💌 Confirmar asistencia
+  </a>
+
+</div>
+
+<script>
+
+  const video = document.getElementById("miVideo");
+  const btnUbicacion = document.getElementById("btnUbicacion");
+  const btnReception = document.getElementById("btnReception");
+  const btnConfirmar = document.getElementById("btnConfirmar");
+
+  video.addEventListener("timeupdate", () => {
+
+    // Mostrar botón ubicación en segundo 5
+    if (video.currentTime >= 5) {
+      btnUbicacion.classList.add("show");
+    }
+
+    // Mostrar botón confirmar en segundo 10
+    if (video.currentTime >= 5) {
+      btnReception.classList.add("show");
+    }
+        // Mostrar botón confirmar en segundo 10
+        if (video.currentTime >= 5) {
+      btnConfirmar.classList.add("show");
+    }
+
+  });
+
+</script>
+
+</body>
+</html>
